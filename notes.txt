@@ -1,0 +1,39 @@
+Different running options?
+Decouple transitions from framerate?
+Parse everything from JSON
+	Spritesheet name
+	Sprite length/width (derive spritesheet length/width of # of sprites)
+	Sprite names
+	Behaviors - has a name, then a nested list of conditions, landing on a sprite and/or another behavior
+		Advanced JSON?
+		Behaviors: [
+			{ name: "run",
+			  framerate: 8
+			  conditions: [
+			    {condition: {reachedTarget: true}, sprite: "scratch-1", behavior: "itch"}
+			  	{condition: {direction: "north"}, conditions: [
+				  	{condition: { sprite: "n-run-1" }, sprite: "n-run-2"}
+				  	{condition: { sprite: "n-run-2" }, sprite: "n-run-1"}
+			  	]}
+			  	...
+			  	{condition: {a, and: {b}, or: {c, and: {d}}}, behavior: "wow"}
+			  ]
+			 },
+			 { name: "itch",
+			   framerate: 3
+			   conditions: [
+			  	{condition: {variable: "repeats <= 4"}, conditions: [
+				  	{condition: { sprite: "itch-1" }, sprite: "itch-2"}
+				  	{condition: { sprite: "itch-2" }, sprite: "itch-1", variable: "repeats += 1"}
+			  	]}
+			  	{condition: {always: true}, sprite: "yawn", behavior: "sleep"}
+			  	...
+			  	{condition: {a, and: {b}, or: {c, and: {d}}}, behavior: "wow"}
+			  ]
+			 }
+		]
+	Variables
+		Condition Operations: <, <=, =, >=, >
+		Result Operations: =, +=, -=, *=, /=, ^=, %= (can be chained with ;)
+		Left hand is always variable, right hand is constant or variable
+		Variable Names: start with alpha, rest is alphanum_-
